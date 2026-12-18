@@ -1,0 +1,57 @@
+def add(a, b):
+    return a + b
+
+
+def subtract(a, b):
+    return a - b
+
+
+def multiply(a, b):
+    return a * b
+
+
+def divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError("Cannot divide by zero.")
+    return a / b
+
+
+OPERATIONS = {
+    "+": add,
+    "-": subtract,
+    "*": multiply,
+    "/": divide,
+}
+
+
+def get_number(prompt):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid number, please try again.")
+
+
+def main():
+    print("Simple Calculator (type 'q' at the operator prompt to quit)")
+    while True:
+        op = input("\nChoose an operator (+, -, *, /): ").strip()
+        if op.lower() == "q":
+            print("Goodbye!")
+            break
+        if op not in OPERATIONS:
+            print("Invalid operator.")
+            continue
+
+        a = get_number("Enter first number: ")
+        b = get_number("Enter second number: ")
+
+        try:
+            result = OPERATIONS[op](a, b)
+            print(f"Result: {a} {op} {b} = {result}")
+        except ZeroDivisionError as e:
+            print(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    main()
